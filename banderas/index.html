@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bandeiras do Mundo - Animações Realistas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --animation-speed: 1;
+            --wave-intensity: 1;
+            --particle-density: 1;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, gold, white, gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: title-glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes title-glow {
+            0% {
+                text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.6);
+            }
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .continent-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .continent-tab {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .continent-tab.active {
+            background: rgba(255, 215, 0, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .continent-tab:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        .environment-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .control-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        input[type="range"] {
+            width: 150px;
+        }
+        
+        .continent-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .continent-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .continent-title {
+            text-align: center;
+            font-size: 2rem;
+            margin: 30px 0;
+            color: gold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .flags-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .flag-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flag-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, transparent, gold, transparent);
+            transform: translateX(-100%);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        .flag-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .flag-title {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .flag-scene {
+            height: 160px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background: rgba(0, 0, 0, 0.1);
+        }
+        
+        .pole {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to right, #5d4037, #8d6e63, #5d4037);
+            z-index: 2;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .flag {
+            position: absolute;
+            left: 8px;
+            top: 0;
+            width: calc(100% - 8px);
+            height: 100%;
+            overflow: hidden;
+            transform-origin: left center;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+        }
+        
+        .flag-fabric {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transform-origin: left center;
+            animation: wave-3d calc(4s / var(--animation-speed) / var(--wave-intensity)) ease-in-out infinite alternate;
+        }
+        
+        @keyframes wave-3d {
+            0% {
+                transform: perspective(500px) rotateY(0deg) skewY(0deg) scaleX(1);
+                filter: brightness(1) saturate(1) hue-rotate(0deg);
+            }
+            25% {
+                transform: perspective(500px) rotateY(2deg) skewY(1deg) scaleX(1.02);
+                filter: brightness(1.05) saturate(1.1) hue-rotate(0.5deg);
+            }
+            50% {
+                transform: perspective(500px) rotateY(0deg) skewY(0deg) scaleX(1);
+                filter: brightness(1) saturate(1) hue-rotate(0deg);
+            }
+            75% {
+                transform: perspective(500px) rotateY(-2deg) skewY(-1deg) scaleX(1.02);
+                filter: brightness(1.05) saturate(1.1) hue-rotate(-0.5deg);
+            }
+            100% {
+                transform: perspective(500px) rotateY(0deg) skewY(0deg) scaleX(1);
+                filter: brightness(1) saturate(1) hue-rotate(0deg);
+            }
+        }
+        
+        .wind-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                transparent 100%);
+            transform: translateX(-100%) skewX(-20deg);
+            animation: wind-flow calc(3s / var(--animation-speed)) linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes wind-flow {
+            0% {
+                transform: translateX(-100%) skewX(-20deg);
+            }
+            100% {
+                transform: translateX(200%) skewX(-20deg);
+            }
+        }
+        
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: float 15s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100%) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100%) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .scene-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: cloud-move 60s linear infinite;
+        }
+        
+        @keyframes cloud-move {
+            0% {
+                transform: translateX(-100px);
+            }
+            100% {
+                transform: translateX(calc(100vw + 100px));
+            }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .search-box {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 20px;
+            color: white;
+            width: 300px;
+            font-size: 1rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .search-box::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        @media (max-width: 768px) {
+            .flags-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .environment-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .continent-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene-background" id="background"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Bandeiras do Mundo Animadas</h1>
+            <p class="subtitle">Explore 48 bandeiras de países ao redor do mundo com animações realistas e controles interativos</p>
+            
+            <div class="search-container">
+                <input type="text" class="search-box" id="searchInput" placeholder="Pesquisar país...">
+            </div>
+            
+            <div class="continent-tabs">
+                <button class="continent-tab active" data-continent="all">
+                    <i class="fas fa-globe-americas"></i>Todos os Países
+                </button>
+                <button class="continent-tab" data-continent="americas">
+                    <i class="fas fa-globe-americas"></i>Américas
+                </button>
+                <button class="continent-tab" data-continent="europe">
+                    <i class="fas fa-globe-europe"></i>Europa
+                </button>
+                <button class="continent-tab" data-continent="asia">
+                    <i class="fas fa-globe-asia"></i>Ásia
+                </button>
+                <button class="continent-tab" data-continent="africa">
+                    <i class="fas fa-globe-africa"></i>África
+                </button>
+                <button class="continent-tab" data-continent="oceania">
+                    <i class="fas fa-globe-oceania"></i>Oceania
+                </button>
+            </div>
+            
+            <div class="environment-controls">
+                <div class="control-group">
+                    <span class="control-label">Velocidade do Vento</span>
+                    <div class="slider-container">
+                        <i class="fas fa-wind" style="color: #4fc3f7;"></i>
+                        <input type="range" id="windSpeed" min="0.5" max="3" step="0.1" value="1">
+                        <span id="windValue">1.0x</span>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <span class="control-label">Intensidade da Onda</span>
+                    <div class="slider-container">
+                        <i class="fas fa-water" style="color: #29b6f6;"></i>
+                        <input type="range" id="waveIntensity" min="0.5" max="2" step="0.1" value="1">
+                        <span id="waveValue">1.0x</span>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <span class="control-label">Partículas no Ar</span>
+                    <div class="slider-container">
+                        <i class="fas fa-snowflake" style="color: #e3f2fd;"></i>
+                        <input type="range" id="particleDensity" min="0" max="2" step="0.5" value="1">
+                        <span id="particleValue">1.0x</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Seção Todos os Países -->
+        <section id="all" class="continent-section active">
+            <h2 class="continent-title">Todos os Países</h2>
+            <div class="flags-grid" id="all-flags">
+                <!-- As bandeiras serão inseridas aqui via JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Seção Américas -->
+        <section id="americas" class="continent-section">
+            <h2 class="continent-title">Américas</h2>
+            <div class="flags-grid" id="americas-flags">
+                <!-- As bandeiras serão inseridas aqui via JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Seção Europa -->
+        <section id="europe" class="continent-section">
+            <h2 class="continent-title">Europa</h2>
+            <div class="flags-grid" id="europe-flags">
+                <!-- As bandeiras serão inseridas aqui via JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Seção Ásia -->
+        <section id="asia" class="continent-section">
+            <h2 class="continent-title">Ásia</h2>
+            <div class="flags-grid" id="asia-flags">
+                <!-- As bandeiras serão inseridas aqui via JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Seção África -->
+        <section id="africa" class="continent-section">
+            <h2 class="continent-title">África</h2>
+            <div class="flags-grid" id="africa-flags">
+                <!-- As bandeiras serão inseridas aqui via JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Seção Oceania -->
+        <section id="oceania" class="continent-section">
+            <h2 class="continent-title">Oceania</h2>
+            <div class="flags-grid" id="oceania-flags">
+                <!-- As bandeiras serão inseridas aqui via JavaScript -->
+            </div>
+        </section>
+        
+        <div class="controls">
+            <button id="toggleAnimations">
+                <i class="fas fa-play"></i>
+                <span>Pausar Todas</span>
+            </button>
+            <button id="changeBackground">
+                <i class="fas fa-palette"></i>
+                Mudar Cenário
+            </button>
+            <button id="randomizeEffects">
+                <i class="fas fa-random"></i>
+                Efeitos Aleatórios
+            </button>
+            <button id="resetAll">
+                <i class="fas fa-redo"></i>
+                Reiniciar Tudo
+            </button>
+        </div>
+        
+        <footer>
+            <p>Bandeiras Animadas - 48 Países | Desenvolvido com CSS e JavaScript</p>
+            <p>As bandeiras são carregadas do FlagCDN para garantir qualidade e precisão</p>
+        </footer>
+    </div>
+
+    <script>
+        // Dados dos países organizados por continente
+        const countries = {
+            americas: [
+                { code: 'us', name: 'Estados Unidos', flag: 'https://flagcdn.com/w320/us.png' },
+                { code: 'ca', name: 'Canadá', flag: 'https://flagcdn.com/w320/ca.png' },
+                { code: 'mx', name: 'México', flag: 'https://flagcdn.com/w320/mx.png' },
+                { code: 'br', name: 'Brasil', flag: 'https://flagcdn.com/w320/br.png' },
+                { code: 'ar', name: 'Argentina', flag: 'https://flagcdn.com/w320/ar.png' },
+                { code: 'cl', name: 'Chile', flag: 'https://flagcdn.com/w320/cl.png' },
+                { code: 'co', name: 'Colômbia', flag: 'https://flagcdn.com/w320/co.png' },
+                { code: 'pe', name: 'Peru', flag: 'https://flagcdn.com/w320/pe.png' },
+                { code: 've', name: 'Venezuela', flag: 'https://flagcdn.com/w320/ve.png' },
+                { code: 'uy', name: 'Uruguai', flag: 'https://flagcdn.com/w320/uy.png' },
+                { code: 'py', name: 'Paraguai', flag: 'https://flagcdn.com/w320/py.png' },
+                { code: 'ec', name: 'Equador', flag: 'https://flagcdn.com/w320/ec.png' }
+            ],
+            europe: [
+                { code: 'gb', name: 'Reino Unido', flag: 'https://flagcdn.com/w320/gb.png' },
+                { code: 'fr', name: 'França', flag: 'https://flagcdn.com/w320/fr.png' },
+                { code: 'de', name: 'Alemanha', flag: 'https://flagcdn.com/w320/de.png' },
+                { code: 'it', name: 'Itália', flag: 'https://flagcdn.com/w320/it.png' },
+                { code: 'es', name: 'Espanha', flag: 'https://flagcdn.com/w320/es.png' },
+                { code: 'pt', name: 'Portugal', flag: 'https://flagcdn.com/w320/pt.png' },
+                { code: 'nl', name: 'Holanda', flag: 'https://flagcdn.com/w320/nl.png' },
+                { code: 'be', name: 'Bélgica', flag: 'https://flagcdn.com/w320/be.png' },
+                { code: 'ch', name: 'Suíça', flag: 'https://flagcdn.com/w320/ch.png' },
+                { code: 'se', name: 'Suécia', flag: 'https://flagcdn.com/w320/se.png' },
+                { code: 'no', name: 'Noruega', flag: 'https://flagcdn.com/w320/no.png' },
+                { code: 'fi', name: 'Finlândia', flag: 'https://flagcdn.com/w320/fi.png' }
+            ],
+            asia: [
+                { code: 'cn', name: 'China', flag: 'https://flagcdn.com/w320/cn.png' },
+                { code: 'jp', name: 'Japão', flag: 'https://flagcdn.com/w320/jp.png' },
+                { code: 'kr', name: 'Coreia do Sul', flag: 'https://flagcdn.com/w320/kr.png' },
+                { code: 'in', name: 'Índia', flag: 'https://flagcdn.com/w320/in.png' },
+                { code: 'id', name: 'Indonésia', flag: 'https://flagcdn.com/w320/id.png' },
+                { code: 'th', name: 'Tailândia', flag: 'https://flagcdn.com/w320/th.png' },
+                { code: 'vn', name: 'Vietnã', flag: 'https://flagcdn.com/w320/vn.png' },
+                { code: 'my', name: 'Malásia', flag: 'https://flagcdn.com/w320/my.png' },
+                { code: 'ph', name: 'Filipinas', flag: 'https://flagcdn.com/w320/ph.png' },
+                { code: 'sa', name: 'Arábia Saudita', flag: 'https://flagcdn.com/w320/sa.png' },
+                { code: 'ae', name: 'Emirados Árabes', flag: 'https://flagcdn.com/w320/ae.png' },
+                { code: 'il', name: 'Israel', flag: 'https://flagcdn.com/w320/il.png' }
+            ],
+            africa: [
+                { code: 'eg', name: 'Egito', flag: 'https://flagcdn.com/w320/eg.png' },
+                { code: 'za', name: 'África do Sul', flag: 'https://flagcdn.com/w320/za.png' },
+                { code: 'ng', name: 'Nigéria', flag: 'https://flagcdn.com/w320/ng.png' },
+                { code: 'ke', name: 'Quênia', flag: 'https://flagcdn.com/w320/ke.png' },
+                { code: 'et', name: 'Etiópia', flag: 'https://flagcdn.com/w320/et.png' },
+                { code: 'gh', name: 'Gana', flag: 'https://flagcdn.com/w320/gh.png' },
+                { code: 'dz', name: 'Argélia', flag: 'https://flagcdn.com/w320/dz.png' },
+                { code: 'ma', name: 'Marrocos', flag: 'https://flagcdn.com/w320/ma.png' },
+                { code: 'tn', name: 'Tunísia', flag: 'https://flagcdn.com/w320/tn.png' },
+                { code: 'cm', name: 'Camarões', flag: 'https://flagcdn.com/w320/cm.png' },
+                { code: 'ci', name: 'Costa do Marfim', flag: 'https://flagcdn.com/w320/ci.png' },
+                { code: 'sn', name: 'Senegal', flag: 'https://flagcdn.com/w320/sn.png' }
+            ],
+            oceania: [
+                { code: 'au', name: 'Austrália', flag: 'https://flagcdn.com/w320/au.png' },
+                { code: 'nz', name: 'Nova Zelândia', flag: 'https://flagcdn.com/w320/nz.png' },
+                { code: 'fj', name: 'Fiji', flag: 'https://flagcdn.com/w320/fj.png' },
+                { code: 'pg', name: 'Papua Nova Guiné', flag: 'https://flagcdn.com/w320/pg.png' },
+                { code: 'sb', name: 'Ilhas Salomão', flag: 'https://flagcdn.com/w320/sb.png' },
+                { code: 'vu', name: 'Vanuatu', flag: 'https://flagcdn.com/w320/vu.png' },
+                { code: 'ws', name: 'Samoa', flag: 'https://flagcdn.com/w320/ws.png' },
+                { code: 'to', name: 'Tonga', flag: 'https://flagcdn.com/w320/to.png' },
+                { code: 'ki', name: 'Kiribati', flag: 'https://flagcdn.com/w320/ki.png' },
+                { code: 'mh', name: 'Ilhas Marshall', flag: 'https://flagcdn.com/w320/mh.png' },
+                { code: 'nr', name: 'Nauru', flag: 'https://flagcdn.com/w320/nr.png' },
+                { code: 'tv', name: 'Tuvalu', flag: 'https://flagcdn.com/w320/tv.png' }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar a página
+            initializePage();
+            initializeControls();
+            initializeParticles();
+        });
+
+        function initializePage() {
+            // Preencher todas as seções com as bandeiras
+            for (const continent in countries) {
+                const container = document.getElementById(`${continent}-flags`);
+                const allContainer = document.getElementById('all-flags');
+                
+                countries[continent].forEach(country => {
+                    const flagCard = createFlagCard(country);
+                    container.appendChild(flagCard.cloneNode(true));
+                    allContainer.appendChild(flagCard);
+                });
+            }
+
+            // Configurar abas de continentes
+            document.querySelectorAll('.continent-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const continent = this.getAttribute('data-continent');
+                    
+                    // Atualizar aba ativa
+                    document.querySelectorAll('.continent-tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Mostrar seção correspondente
+                    document.querySelectorAll('.continent-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(continent).classList.add('active');
+                });
+            });
+
+            // Configurar busca
+            document.getElementById('searchInput').addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const activeSection = document.querySelector('.continent-section.active');
+                const flagCards = activeSection.querySelectorAll('.flag-card');
+                
+                flagCards.forEach(card => {
+                    const countryName = card.querySelector('.country-name').textContent.toLowerCase();
+                    if (countryName.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        function createFlagCard(country) {
+            const card = document.createElement('div');
+            card.className = 'flag-card';
+            card.setAttribute('data-country', country.name.toLowerCase());
+            
+            card.innerHTML = `
+                <h3 class="flag-title">
+                    <span class="country-name">${country.name}</span>
+                </h3>
+                <div class="flag-scene">
+                    <div class="pole"></div>
+                    <div class="flag">
+                        <div class="flag-fabric" style="background-image: url('${country.flag}');"></div>
+                        <div class="wind-effect"></div>
+                    </div>
+                    <div class="particles"></div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function initializeControls() {
+            // Elementos DOM
+            const windSpeedSlider = document.getElementById('windSpeed');
+            const windValue = document.getElementById('windValue');
+            const waveIntensitySlider = document.getElementById('waveIntensity');
+            const waveValue = document.getElementById('waveValue');
+            const particleDensitySlider = document.getElementById('particleDensity');
+            const particleValue = document.getElementById('particleValue');
+            const toggleAnimationsBtn = document.getElementById('toggleAnimations');
+            const changeBackgroundBtn = document.getElementById('changeBackground');
+            const randomizeEffectsBtn = document.getElementById('randomizeEffects');
+            const resetAllBtn = document.getElementById('resetAll');
+            const flagFabrics = document.querySelectorAll('.flag-fabric');
+            const windEffects = document.querySelectorAll('.wind-effect');
+            const background = document.getElementById('background');
+            
+            // Estado das animações
+            let animationsPaused = false;
+            let currentBackground = 0;
+            
+            // Event Listeners para controles
+            windSpeedSlider.addEventListener('input', function() {
+                const value = this.value;
+                windValue.textContent = `${value}x`;
+                document.documentElement.style.setProperty('--animation-speed', value);
+                updateParticleSpeed(value);
+            });
+            
+            waveIntensitySlider.addEventListener('input', function() {
+                const value = this.value;
+                waveValue.textContent = `${value}x`;
+                document.documentElement.style.setProperty('--wave-intensity', value);
+            });
+            
+            particleDensitySlider.addEventListener('input', function() {
+                const value = this.value;
+                particleValue.textContent = `${value}x`;
+                document.documentElement.style.setProperty('--particle-density', value);
+                updateParticleDensity(parseFloat(value));
+            });
+            
+            toggleAnimationsBtn.addEventListener('click', function() {
+                animationsPaused = !animationsPaused;
+                
+                if (animationsPaused) {
+                    // Pausar todas as animações
+                    document.querySelectorAll('.flag-fabric, .wind-effect, .particle').forEach(element => {
+                        element.style.animationPlayState = 'paused';
+                    });
+                    this.innerHTML = '<i class="fas fa-play"></i><span>Continuar Todas</span>';
+                } else {
+                    // Continuar todas as animações
+                    document.querySelectorAll('.flag-fabric, .wind-effect, .particle').forEach(element => {
+                        element.style.animationPlayState = 'running';
+                    });
+                    this.innerHTML = '<i class="fas fa-pause"></i><span>Pausar Todas</span>';
+                }
+            });
+            
+            changeBackgroundBtn.addEventListener('click', function() {
+                currentBackground = (currentBackground + 1) % 4;
+                changeBackground(currentBackground);
+            });
+            
+            randomizeEffectsBtn.addEventListener('click', function() {
+                const randomWind = (Math.random() * 2.5 + 0.5).toFixed(1);
+                const randomWave = (Math.random() * 1.5 + 0.5).toFixed(1);
+                const randomParticles = Math.floor(Math.random() * 3);
+                
+                windSpeedSlider.value = randomWind;
+                windValue.textContent = `${randomWind}x`;
+                document.documentElement.style.setProperty('--animation-speed', randomWind);
+                
+                waveIntensitySlider.value = randomWave;
+                waveValue.textContent = `${randomWave}x`;
+                document.documentElement.style.setProperty('--wave-intensity', randomWave);
+                
+                particleDensitySlider.value = randomParticles;
+                particleValue.textContent = `${randomParticles}x`;
+                document.documentElement.style.setProperty('--particle-density', randomParticles);
+                updateParticleDensity(parseFloat(randomParticles));
+                
+                this.innerHTML = '<i class="fas fa-check"></i> Efeitos Aleatórios';
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-random"></i> Efeitos Aleatórios';
+                }, 1500);
+            });
+            
+            resetAllBtn.addEventListener('click', function() {
+                windSpeedSlider.value = 1;
+                windValue.textContent = '1.0x';
+                document.documentElement.style.setProperty('--animation-speed', 1);
+                
+                waveIntensitySlider.value = 1;
+                waveValue.textContent = '1.0x';
+                document.documentElement.style.setProperty('--wave-intensity', 1);
+                
+                particleDensitySlider.value = 1;
+                particleValue.textContent = '1.0x';
+                document.documentElement.style.setProperty('--particle-density', 1);
+                updateParticleDensity(1);
+                
+                if (animationsPaused) {
+                    animationsPaused = false;
+                    document.querySelectorAll('.flag-fabric, .wind-effect, .particle').forEach(element => {
+                        element.style.animationPlayState = 'running';
+                    });
+                    toggleAnimationsBtn.innerHTML = '<i class="fas fa-pause"></i><span>Pausar Todas</span>';
+                }
+                
+                this.innerHTML = '<i class="fas fa-check"></i> Reiniciado!';
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-redo"></i> Reiniciar Tudo';
+                }, 1500);
+            });
+        }
+
+        function initializeParticles() {
+            const particleContainers = document.querySelectorAll('.particles');
+            
+            particleContainers.forEach(container => {
+                for (let i = 0; i < 10; i++) {
+                    createParticle(container);
+                }
+            });
+            
+            createClouds();
+        }
+
+        function createParticle(container) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            const size = Math.random() * 3 + 1;
+            const left = Math.random() * 100;
+            const animationDuration = Math.random() * 20 + 10;
+            const delay = Math.random() * 15;
+            
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${left}%`;
+            particle.style.animationDuration = `${animationDuration}s`;
+            particle.style.animationDelay = `${delay}s`;
+            particle.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            container.appendChild(particle);
+        }
+
+        function createClouds() {
+            const background = document.getElementById('background');
+            for (let i = 0; i < 5; i++) {
+                const cloud = document.createElement('div');
+                cloud.classList.add('cloud');
+                
+                const size = Math.random() * 120 + 60;
+                const top = Math.random() * 50;
+                const opacity = Math.random() * 0.1 + 0.05;
+                const animationDuration = Math.random() * 40 + 60;
+                const delay = Math.random() * 50;
+                
+                cloud.style.width = `${size}px`;
+                cloud.style.height = `${size / 2}px`;
+                cloud.style.top = `${top}%`;
+                cloud.style.opacity = opacity;
+                cloud.style.animationDuration = `${animationDuration}s`;
+                cloud.style.animationDelay = `${delay}s`;
+                
+                background.appendChild(cloud);
+            }
+        }
+
+        function updateParticleSpeed(speed) {
+            document.querySelectorAll('.particle').forEach(particle => {
+                const currentDuration = parseFloat(particle.style.animationDuration);
+                particle.style.animationDuration = `${currentDuration / speed}s`;
+            });
+            
+            document.querySelectorAll('.wind-effect').forEach(effect => {
+                effect.style.animationDuration = `${3 / speed}s`;
+            });
+        }
+
+        function updateParticleDensity(density) {
+            const particleContainers = document.querySelectorAll('.particles');
+            
+            particleContainers.forEach(container => {
+                container.innerHTML = '';
+                const particleCount = Math.floor(10 * density);
+                for (let i = 0; i < particleCount; i++) {
+                    createParticle(container);
+                }
+            });
+        }
+
+        function changeBackground(index) {
+            const backgrounds = [
+                'linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d)',
+                'linear-gradient(135deg, #141E30, #243B55)',
+                'linear-gradient(135deg, #0f2027, #203a43, #2c5364)',
+                'linear-gradient(135deg, #232526, #414345)'
+            ];
+            
+            const backgroundNames = [
+                'Pôr do Sol',
+                'Noite Estrelada',
+                'Aurora Boreal',
+                'Tempestade'
+            ];
+            
+            document.body.style.background = backgrounds[index];
+            changeBackgroundBtn.innerHTML = `<i class="fas fa-palette"></i> ${backgroundNames[index]}`;
+        }
+
+        // Efeito de entrada para as bandeiras
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Aplicar estilos iniciais e observar
+        document.querySelectorAll('.flag-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
